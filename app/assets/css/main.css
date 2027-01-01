@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-zero-orange: #d47d39;
+  --color-zero-orange-light: #da966b;
+  --color-menu-background: color-mix(in srgb, var(--color-zero-orange-light) 30%, transparent);
+  --color-sidebar-divider: color-mix(in srgb, var(--color-zero-orange) 50%, transparent);
+  --color-orange-400: #fb923c;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-900: #111827;
+}
+
+.prose {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-links: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-counters: var(--color-gray-500);
+  --tw-prose-bullets: var(--color-gray-300);
+  --tw-prose-hr: var(--color-gray-200);
+}
+
+.prose :where(h1, h2, h3, h4) {
+  color: var(--color-zero-orange);
+  font-family: Raleway;
+  font-weight: 700;
+}
+
+.prose :where(p, ul > li) {
+  font-family: Merriweather;
+}
+
+.prose :where(ul > li) {
+  position: relative;
+}
+
+.footnote {
+  @apply text-sm text-gray-600;
+}

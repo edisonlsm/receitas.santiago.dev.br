@@ -1,5 +1,5 @@
 <template>
-  <div class="m-safe-offset-6 m-6 lg:m-safe-offset-8">
+  <div class="m-safe-offset-6 lg:m-safe-offset-8">
     <article v-if="recipe" class="prose prose-base lg:prose-lg xl:prose-xl">
       <h1>{{ recipe.title }}</h1>
       <ContentRenderer :value="recipe" />
@@ -29,9 +29,3 @@ useSeoMeta({
   ogDescription: description,
 })
 </script>
-
-<style lang="postcss">
-.footnote {
-  @apply text-sm text-gray-600;
-}
-</style>
