@@ -18,10 +18,6 @@ export default defineNuxtConfig({
     },
   },
 
-  // nitro: {
-  //   preset: "cloudflare-pages"
-  // },
-
   vite: {
     plugins: [
       svgLoader(),
@@ -29,7 +25,6 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    "nitro-cloudflare-dev",
     "@nuxt/content",
     "@nuxtjs/tailwindcss",
     '@nuxtjs/google-fonts'

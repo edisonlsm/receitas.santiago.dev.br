@@ -6,10 +6,9 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "npm run build && wrangler pages dev",
+    "preview": "npm run generate && wrangler pages dev .output/public",
     "postinstall": "nuxt prepare",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types"
+    "deploy": "npm run generate && wrangler pages deploy .output/public"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.1",
@@ -21,9 +20,7 @@
     "vue-router": "^5.5.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20241230.0",
     "@tailwindcss/typography": "^0.5.15",
-    "nitro-cloudflare-dev": "^0.2.1",
     "tailwindcss": "^3.4.17",
     "vite-svg-loader": "^5.1.0",
     "wrangler": "^4.0.0"
