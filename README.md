@@ -1,7 +1,7 @@
 # Receitas Zero Lactose
 
-https://zerolactose.xyz
+[receitas.santiago.dev.br](https://receitas.santiago.dev.br)
 
-Um simples site estático em Nuxt/Tailwind hospedado no Cloudflare Pages para guardar algumas receitas que testei e gostei do resultado.
+Um site estático para guardar as receitas que testei e de que gostei. Feito com Nuxt 4, Nuxt Content 3 e Tailwind CSS, hospedado no Cloudflare Pages.
 
 Poderia ser uma nota no meu celular? Sim! Mas aí qual seria a graça?

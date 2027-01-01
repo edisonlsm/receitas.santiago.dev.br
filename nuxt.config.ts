@@ -8,16 +8,15 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Receitas Zero Lactose',
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+      ],
       meta: [
         { name: 'theme-color', content: '#da966b' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
       ]
-    }
+    },
   },
-
-  // nitro: {
-  //   preset: "cloudflare-pages"
-  // },
 
   vite: {
     plugins: [
@@ -26,15 +25,14 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    "nitro-cloudflare-dev",
     "@nuxt/content",
     "@nuxtjs/tailwindcss",
     '@nuxtjs/google-fonts'
   ],
 
   content: {
-    locales: ['pt-BR'],
-    markdown: {
+    experimental: { sqliteConnector: 'native' },
+    renderer: {
       anchorLinks: false,
     }
   },
