@@ -8,11 +8,14 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Receitas Zero Lactose',
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+      ],
       meta: [
         { name: 'theme-color', content: '#da966b' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
       ]
-    }
+    },
   },
 
   // nitro: {
@@ -34,8 +37,7 @@ export default defineNuxtConfig({
 
   content: {
     experimental: { sqliteConnector: 'native' },
-    locales: ['pt-BR'],
-    markdown: {
+    renderer: {
       anchorLinks: false,
     }
   },

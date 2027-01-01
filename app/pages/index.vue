@@ -3,14 +3,15 @@
 </template>
 
 <script setup lang="ts">
-onMounted(async () => {
-  const contentList = await queryContent().find()
-  // Choose one content at random and redirect to it
-  const content = contentList[Math.floor(Math.random() * contentList.length)]
+const { data: recipes, error } = await useAsyncData('recipe-paths', () =>
+  queryCollection('recipes').select('path').all()
+)
 
-  if (content._path) {
-    const router = useRouter()
-    router.replace(content._path)
-  }
+if (error.value) throw error.value
+
+onMounted(() => {
+  const paths = recipes.value ?? []
+  const recipe = paths[Math.floor(Math.random() * paths.length)]
+  return navigateTo(recipe?.path ?? '/menu', { replace: true })
 })
 </script>
