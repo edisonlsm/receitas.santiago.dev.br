@@ -6,9 +6,9 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "npm run generate && wrangler pages dev .output/public",
-    "postinstall": "nuxt prepare",
-    "deploy": "npm run generate && wrangler pages deploy .output/public"
+    "preview": "npm run generate && wrangler pages dev",
+    "deploy": "npm run generate && wrangler pages deploy",
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.1",
