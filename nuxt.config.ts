@@ -1,5 +1,3 @@
-import svgLoader from 'vite-svg-loader'
-
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
@@ -16,12 +14,6 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
       ]
     },
-  },
-
-  vite: {
-    plugins: [
-      svgLoader(),
-    ]
   },
 
   modules: [
