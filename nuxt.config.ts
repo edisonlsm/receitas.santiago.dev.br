@@ -33,6 +33,7 @@ export default defineNuxtConfig({
   ],
 
   content: {
+    experimental: { sqliteConnector: 'native' },
     locales: ['pt-BR'],
     markdown: {
       anchorLinks: false,
