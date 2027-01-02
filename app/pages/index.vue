@@ -1,5 +1,5 @@
 <template>
-  <div />
+  <a href="/menu">Ver todas as receitas</a>
 </template>
 
 <script setup lang="ts">
@@ -9,9 +9,22 @@ const { data: recipes, error } = await useAsyncData('recipe-paths', () =>
 
 if (error.value) throw error.value
 
-onMounted(() => {
-  const paths = recipes.value ?? []
-  const recipe = paths[Math.floor(Math.random() * paths.length)]
-  return navigateTo(recipe?.path ?? '/menu', { replace: true })
-})
+const paths = recipes.value?.map(recipe => recipe.path) ?? []
+
+if (import.meta.server) {
+  // Pick on each visit, before Nuxt hydrates the static homepage.
+  const destinations = JSON.stringify(paths).replaceAll('<', '\\u003c')
+  useHead({
+    script: [{
+      tagPriority: 'critical',
+      textContent: `{
+        const paths = ${destinations};
+        location.replace(paths[Math.floor(Math.random() * paths.length)] ?? '/menu');
+      }`,
+    }],
+  })
+} else if (!useNuxtApp().isHydrating) {
+  // Client-side navigation to / does not reload the document.
+  onMounted(() => navigateTo(paths[Math.floor(Math.random() * paths.length)] ?? '/menu', { replace: true }))
+}
 </script>
